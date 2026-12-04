@@ -4,8 +4,14 @@
 // No input is read, no clock or randomness is used, nothing leaves the box.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const ENTRY =
-  "I'm late - my smartwatch called an ambulance when I tied my shoe, and I spent the morning proving I'm alive.";
+const CLAUSE_A =
+  "I'm late - my smartwatch called an ambulance when I tied my shoe,";
+const CLAUSE_B = "and I spent the morning proving I'm alive.";
+const ENTRY = [CLAUSE_A, CLAUSE_B].join(" ");
+
+if (ENTRY.length !== 108) {
+  throw new Error(`Unexpected entry length: ${ENTRY.length}`);
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", ENTRY, "utf8");
